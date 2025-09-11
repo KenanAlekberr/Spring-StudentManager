@@ -27,24 +27,24 @@ public class StudentServiceImpl implements StudentService {
         if (repository.existsByFin(request.getFin()))
             throw new StudentAlreadyExistException("Student with this FIN already exists!");
 
-        StudentEntity student = new StudentEntity();
+        StudentEntity student = StudentEntity.builder()
+                .firstName(request.getFirstName())
+                .lastName(request.getLastName())
+                .age(request.getAge())
+                .email(request.getEmail())
+                .fin(request.getFin())
+                .build();
 
-        student.setFirstName(request.getFirstName());
-        student.setLastName(request.getLastName());
-        student.setAge(request.getAge());
-        student.setEmail(request.getEmail());
-        student.setFin(request.getFin());
+        repository.save(student);
 
-        StudentEntity saveStudent = repository.save(student);
-
-        return new StudentResponse(
-                saveStudent.getId(),
-                saveStudent.getFirstName(),
-                saveStudent.getLastName(),
-                saveStudent.getAge(),
-                saveStudent.getEmail(),
-                saveStudent.getFin()
-        );
+        return StudentResponse.builder()
+                .id(student.getId())
+                .firstName(student.getFirstName())
+                .lastName(student.getLastName())
+                .age(student.getAge())
+                .email(student.getEmail())
+                .fin(student.getFin())
+                .build();
     }
 
     @Override
